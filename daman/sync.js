@@ -43,7 +43,7 @@ async function push(force){
 }
 
 function loadApp(){
- ['u1.js','u2.js','u3.js','app.js','essay.js'].reduce((p,f)=>p.then(()=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=f+'?v=4';s.onload=ok;s.onerror=no;document.body.appendChild(s)})),Promise.resolve())
+ ['u1.js','u2.js','u3.js','app.js','essay.js'].reduce((p,f)=>p.then(()=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=f+'?v=5';s.onload=ok;s.onerror=no;document.body.appendChild(s)})),Promise.resolve())
  .then(()=>{lastSent='';setInterval(push,15000);push();});
 }
 
