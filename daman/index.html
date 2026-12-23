@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>國語大滿貫</title>
+<meta name="claude:search" content="國小升私中國語總複習練習站：依單元先看簡報學解題技巧，再用翻卡逐字背誦字音、字形、字義，接著練習題與小考，小考要考到滿分才過關，錯題自動收進錯題庫反覆練習。畫面是白底深藍色帶的乾淨講義風格。">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1530);--ink:light-dark(#141a2e,#eef1fa);--mute:light-dark(#5a6278,#a9b1c9);--blue:light-dark(#2346d6,#6f8cff);--band:light-dark(#2346d6,#18286e);--card:light-dark(#f3f5fc,#18214a);--line:light-dark(#d9deee,#2c3a72);--hi:light-dark(#ffe27a,#6b5a12);--ok:light-dark(#0f7a3d,#5fd393);--bad:light-dark(#c4302b,#ff8a84);--warn:light-dark(#a15c00,#ffc266)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px 40px}
+mark{background:var(--hi);color:inherit;padding:0 3px;border-radius:3px}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--band);color:#fff;padding:22px 0 18px;margin-bottom:22px}
+.top .wrap{padding-bottom:0;display:flex;flex-wrap:wrap;align-items:end;gap:10px;justify-content:space-between}
+.top h1{font-size:clamp(28px,5vw,40px);font-weight:900}
+.top small{opacity:.85;font-size:15px;display:block}
+.navb{border:1.5px solid rgba(255,255,255,.6);background:none;color:#fff;border-radius:99px;padding:8px 16px;min-height:44px}
+.navb.on{background:#fff;color:#2346d6}
+</style>
+<header class="top"><div class="wrap"><div><small>升私中國語衝刺・南一新超群＋翰林大滿貫</small><h1>國語大滿貫</h1></div>
+<nav style="display:flex;gap:8px;flex-wrap:wrap"><button class="navb" data-go="home" data-v="home">單元</button><button class="navb" data-go="wrong" data-v="wrong">錯題庫</button><button class="navb" data-go="voice" data-v="voice">聲音</button></nav></div></header>
+<style>
+h1{font-size:clamp(26px,4vw,34px);font-weight:900;margin:6px 0 14px}
+h2{font-size:24px;font-weight:900;margin:24px 0 10px}
+.sub{color:var(--mute);margin:0 0 14px}
+.note{color:var(--mute);font-size:14px;margin-top:18px}
+.link{background:none;border:0;color:var(--blue);padding:6px 0;min-height:40px}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0}
+.bar.big{height:12px}
+.bar i{display:block;height:100%;background:var(--blue)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.stats b{font-size:30px;color:var(--blue);display:block;line-height:1.1}
+.stats small{font-size:15px;color:var(--mute)}
+.stats span{font-size:14px;color:var(--mute)}
+.btn{min-height:44px;padding:8px 18px;border-radius:10px;border:1.5px solid var(--blue);background:var(--bg);color:var(--blue);font-weight:700}
+.btn.fill{background:var(--blue);color:#fff}
+.btn.no{border-color:var(--bad);color:var(--bad)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.wide{width:100%;margin:14px 0 0}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.ucard{display:flex;gap:12px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;align-items:flex-start}
+.ucard:hover{border-color:var(--blue)}
+.ucard.off{opacity:.55}
+.ucard b{display:block;font-size:19px}
+.ucard span{display:block;font-size:14px;color:var(--mute)}
+.ucard em{font-style:normal}.ucard em.ok{color:var(--ok)}.ucard em.warn{color:var(--warn)}
+.un{flex:none;width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:900}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tab{border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:8px 16px;min-height:44px;font-weight:700}
+.tab.on{border-color:var(--blue);background:var(--blue);color:#fff}
+.slide{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;min-height:320px}
+.slide .no{color:var(--blue);font-weight:700;font-size:15px}
+.slide h3{font-size:clamp(22px,3.4vw,30px);font-weight:900;margin:4px 0 14px}
+.slide ul{padding-left:1.2em}.slide li{margin:5px 0}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0 12px}
+.big div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.big b{font-size:26px;color:var(--blue);display:block;line-height:1.25}
+.big span{font-size:15px;color:var(--mute)}
+.secs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.sec{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.sec b{display:block}.sec span{font-size:14px;color:var(--mute)}
+.mbar{display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 18px;text-align:center;min-height:240px;display:flex;flex-direction:column;justify-content:center;gap:10px;margin-top:8px}
+.card .front{font-size:clamp(30px,7vw,44px);font-weight:900}
+.card .front.sm{font-size:clamp(24px,5vw,34px)}
+.card .ask{color:var(--mute);font-size:16px}
+.card .back{font-size:18px}
+.card .back b{font-size:clamp(34px,8vw,52px);color:var(--blue);display:block;line-height:1.25}
+.hl{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+.blank{color:var(--blue)}
+.q{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 12px}
+.q .stem{font-weight:500;margin-bottom:10px}
+.q .n{color:var(--blue);font-weight:900;margin-right:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.opts button{min-height:48px;border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:6px 12px;text-align:left;font-size:17px}
+.opts button:hover:not(:disabled){border-color:var(--blue)}
+.opts button.ok{border-color:var(--ok);color:var(--ok);font-weight:700}
+.opts button.bad{border-color:var(--bad);color:var(--bad)}
+.opts button:disabled{cursor:default}
+.ex{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--card);font-size:16px}
+.ex b{margin-right:6px}.ex .y{color:var(--ok)}.ex .x{color:var(--bad)}
+.result{text-align:center;padding:20px 10px;background:var(--card);border-radius:16px;margin-bottom:12px}
+.result b{display:block;font-size:46px;color:var(--blue);line-height:1.15}
+@media(max-width:520px){.stats b{font-size:24px}}
+</style>
+<main id="main"><div class="wrap">載入中……</div></main>
+<script src="u1.js"></script><script src="u2.js"></script><script src="u3.js"></script><script src="app.js"></script>
+</body>
+</html>
