@@ -20,26 +20,22 @@ const FOUR=[
 ];
 const FORMAT=['題目寫在第一行，上面空四格。','每一段開頭空兩格。','標點符號自己占一格，不可以寫在一行的第一格；遇到時擠在上一行最後一格旁邊。','引號在直式要寫成「﹁ ﹂」的直式樣子。','字數約 180 字就好，寫太多來不及檢查。','寫完留 3 分鐘：檢查錯字、標點、有沒有分四段。'];
 const TOPICS=[
- ['12/26（六）','我的小天地','南山示例題。寫你最常待的一個角落：書桌、房間、籃球場邊都可以。'],
- ['1/2（六）','一場難忘的比賽','寫籃球校隊的一場比賽，重點放在某一個關鍵時刻和你的心情變化。'],
- ['1/9（六）','我最感謝的人','選一個人、一件他為你做的事，不要把所有優點全部列出來。'],
- ['1/16（六）','一次失敗的經驗','失敗不可怕，重點是第 3 段：你從中學到什麼。'],
- ['1/23（六）','寒假裡的一件事','寒假開始。只寫一件事，寫細一點。'],
- ['1/30（六）','我的寶貝','一樣東西（或柴犬），寫它的樣子和它背後的故事。'],
- ['2/13（六）','旅行中的發現','過年出國回來寫：一個在旅途中看到、讓你想了很久的畫面。'],
- ['2/20（六）','讓我改變的一句話','誰說的、在什麼情況下說的、你怎麼改變。'],
- ['2/27（六）','我的好朋友','用一兩件小事表現他的個性，不要只寫「他很善良」。'],
- ['3/6（六）','我想進入的國中','考前最後一篇。寫你想在國中做的事和你的準備。']
+ ['1/22（五）','我最難忘的一場比賽','寫籃球校隊的一場比賽，重點放在某一個關鍵時刻和你的心情變化。'],
+ ['1/29（五）','我的好朋友','用一兩件小事表現他的個性，不要只寫「他很善良」。'],
+ ['2/12（五）','一次失敗的經驗','失敗不可怕，重點是第 3 段：你從中學到什麼。'],
+ ['2/19（五）','我心目中的英雄','不一定是名人。寫他做過的一件事，和這件事為什麼讓你佩服。'],
+ ['2/26（五）','我想改變的一件事','可以是自己的習慣，也可以是身邊的事。寫為什麼想改、打算怎麼做。'],
+ ['3/5（五）','我的小天地（限時模擬）','南山示例題原題。照考試計時 25 分鐘，寫完當作考前模擬。']
 ];
 function view(){
  const m=$('main');document.querySelectorAll('.navb').forEach(b=>b.classList.toggle('on',b.dataset.go==='essay'));
  m.innerHTML=`<section class="wrap"><button class="link" data-go="home">← 回單元列表</button><h1>作文</h1>
- <p class="sub">南山國語卷最後有一篇作文：約 180 字、四段、直式書寫，占 10 分。每週六寫一篇，限時 25 分鐘，寫在直式稿紙上，拍照給媽媽傳給 Claude 評分。</p>
+ <p class="sub">南山國語卷最後有一篇作文：約 180 字、四段、直式書寫，占 10 分。寒假開始，每週五寫一篇，限時 25 分鐘，寫在直式稿紙上，拍照給媽媽傳給 Claude 評分。</p>
  <h2>怎麼評分</h2><p class="sub">照國中會考作文的四個標準來看。南山沒有公布怎麼分配 10 分，下面是我們練習用的分法。</p>
  <div class="units">${RUBRIC.map((r,i)=>`<div class="q"><b style="font-size:19px">${r.k}　<span style="color:var(--blue)">${r.p} 分</span></b><p style="margin:6px 0 4px"><span style="color:var(--ok);font-weight:700">拿分：</span>${r.good}</p><p style="margin:0"><span style="color:var(--bad);font-weight:700">扣分：</span>${r.bad}</p><div class="ctrl"><button class="btn" data-say="${i}">朗讀</button></div></div>`).join('')}</div>
  <h2>四段怎麼寫</h2><div class="q">${FOUR.map(f=>`<p style="margin:0 0 10px"><b>${f[0]}</b><br>${f[1]}</p>`).join('')}<div class="ctrl"><button class="btn" id="sayfour">朗讀</button></div></div>
  <h2>直式稿紙格式</h2><div class="q"><ul style="margin:0;padding-left:1.2em">${FORMAT.map(x=>`<li>${x}</li>`).join('')}</ul></div>
- <h2>每週題目</h2><p class="sub">寒假的日期等數學家教的時間排好後會再調整。寫完按「寫完了」做紀錄。</p>
+ <h2>每週題目</h2><p class="sub">日期和寒假行事曆一樣。寫完按「寫完了」做紀錄。</p>
  <div class="secs">${TOPICS.map((t,i)=>`<div class="sec"><span>${t[0]}</span><b style="font-size:19px">${t[1]}</b><span>${t[2]}</span><div class="ctrl" style="margin-top:8px">${E.done[i]?`<button class="btn" data-undo="${i}">已寫完 ${E.done[i]}</button>`:`<button class="btn fill" data-done="${i}">寫完了</button>`}</div></div>`).join('')}</div></section>`;
  window.scrollTo(0,0);
 }
