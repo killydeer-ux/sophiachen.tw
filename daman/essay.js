@@ -46,13 +46,22 @@ const MODEL={t:'我的寶貝',p:[
  ['剛進校隊時，我投籃常常失手，好幾次都想放棄。可是每次抱著它到球場練習，它就像一位不說話的教練，陪我流汗，也看著我一次比一次進步。','轉：從想放棄到一次比一次進步，這就是轉折。「像一位不說話的教練」是譬喻。'],
  ['這顆舊籃球雖然不再漂亮，卻記錄了我所有的努力。升上國中以後，我會帶著它，繼續朝更高的籃框前進。','合：回到題目說它的意義（首尾呼應），再加一句展望未來。']
 ]};
+const MUST=[
+ ['摹寫','1 次以上','放在「承」。寫看到、聽到、聞到、摸到的。','球拍起來「咚咚」作響。／汗水從額頭滴到地板上。'],
+ ['譬喻','1 次','放在「轉」或「合」。用「像……一樣」。','它像一位不說話的教練。／我的心跳得像打鼓一樣。'],
+ ['成語','1～2 個','用自己確定會寫的，寫錯字反而扣分。','全力以赴、恍然大悟、迫不及待'],
+ ['轉折句','1 次','放在「轉」。','可是……／沒想到……／後來我才發現……'],
+ ['首尾呼應','1 次','最後一句回到第一段的畫面或那句話。','開頭寫「舊籃球」，結尾也寫「這顆舊籃球」。'],
+ ['排比','有就加分','三句開頭一樣。很花字數，寫得順再用，不用硬塞。','它陪我練球，陪我流汗，陪我長大。']
+];
+const IDIOMS=[['開心','得意洋洋、興高采烈、心花怒放'],['難過','垂頭喪氣、熱淚盈眶、心灰意冷'],['緊張','手忙腳亂、心驚膽跳、提心吊膽'],['努力','全力以赴、一鼓作氣、堅持到底'],['明白了','恍然大悟、豁然開朗'],['很想要','迫不及待、念念不忘']];
 const PLAN=[
  [0,3,'審題、列大綱','圈出題目關鍵字，在草稿紙寫四段各一個關鍵詞，不要寫整篇草稿。'],
  [3,8,'起：寫第 1 段','用一個畫面或一句話直接點題，3～4 行就好，不要寫太長。'],
  [8,13,'承：寫第 2 段','寫一件具體的事，加一個看到或聽到的細節。'],
  [13,18,'轉：寫第 3 段','寫轉折和感受，放一個譬喻或成語。'],
  [18,21,'合：寫第 4 段','回到題目收尾，最後一句呼應開頭。一定要寫完。'],
- [21,25,'檢查','錯字、標點、有沒有分四段、每段開頭空兩格。']
+ [21,25,'檢查','錯字、標點、分四段，再看「每篇都要放進去的東西」有沒有漏。']
 ];
 const TIPS=['先選最熟的事寫，不要想最特別的。','不確定的字就換一個會寫的詞，不要停下來想。','時間不夠時，第 3 段寫短一點，也要先把第 4 段寫完；沒有結尾，結構分會被扣很多。','平常先準備 3 件事當「素材庫」：籃球比賽、柴犬、一次失敗。很多題目都能套用。','考試時拿到考卷先看作文題目，在草稿紙寫下想到的事，再去做選擇題，最後留 25 分鐘寫作文。'];
 let TM=null;
@@ -69,6 +78,11 @@ function view(){
  <h2>四段怎麼寫：起承轉合</h2><p class="sub">一篇作文分四段，就是「起、承、轉、合」。轉這一段寫得好，文章就不會像流水帳。</p><div class="q">${FOUR.map(f=>`<p style="margin:0 0 10px"><b>${f[0]}</b><br>${f[1]}</p>`).join('')}<div class="ctrl"><button class="btn" id="sayfour">朗讀</button></div></div>
  <h2>起承轉合舉例</h2><p class="sub">寫之前先在草稿紙列出這四行，再照著寫成四段。</p>
  <div class="units">${EX.map((x,i)=>`<div class="q"><b style="font-size:19px">${x[0]}</b><ul style="margin:6px 0 0;padding-left:1.2em;list-style:none">${x[1].map(y=>`<li style="margin:4px 0"><b style="color:var(--blue)">${y[0]}</b>${y.slice(1)}</li>`).join('')}</ul><div class="ctrl"><button class="btn" data-sayex="${i}">朗讀</button></div></div>`).join('')}</div>
+ <h2>每篇都要放進去的東西</h2><p class="sub">180 字的短文，不用每種修辭都塞，照這個數量就夠。寫完自己打勾檢查，Claude 批改時也會照這張表看。</p>
+ <div class="q" style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:16px"><thead><tr style="text-align:left;border-bottom:1.5px solid var(--line)"><th style="padding:6px">項目</th><th style="padding:6px">幾次</th><th style="padding:6px">怎麼用</th><th style="padding:6px">例子</th></tr></thead><tbody>${MUST.map(m=>`<tr style="border-bottom:1px solid var(--line);vertical-align:top"><td style="padding:6px;font-weight:700;white-space:nowrap">${m[0]}</td><td style="padding:6px;color:var(--blue);font-weight:700;white-space:nowrap">${m[1]}</td><td style="padding:6px">${m[2]}</td><td style="padding:6px;color:var(--mute)">${m[3]}</td></tr>`).join('')}</tbody></table>
+ <p style="margin:14px 0 6px"><b>寫完打勾</b></p><div style="display:flex;flex-wrap:wrap;gap:8px 16px">${MUST.map((m,i)=>`<label style="display:flex;gap:6px;align-items:center;min-height:36px"><input type="checkbox" class="chk" style="width:20px;height:20px">${m[0]}</label>`).join('')}<label style="display:flex;gap:6px;align-items:center;min-height:36px"><input type="checkbox" class="chk" style="width:20px;height:20px">分四段、每段空兩格</label><label style="display:flex;gap:6px;align-items:center;min-height:36px"><input type="checkbox" class="chk" style="width:20px;height:20px">檢查過錯字和標點</label></div></div>
+ <h2>成語備用庫</h2><p class="sub">先背熟這幾組，寫的時候依心情挑一個用。</p>
+ <div class="units">${IDIOMS.map(x=>`<div class="q"><b>${x[0]}</b><div>${x[1]}</div></div>`).join('')}</div>
  <h2>整篇架構：先看是哪一種題目</h2><p class="sub">拿到題目先判斷是寫人、寫事、寫物還是寫地方，四段照下面的順序寫。</p>
  <div class="units">${KINDS.map(k=>`<div class="q"><b style="font-size:19px">${k[0]}</b><div style="color:var(--mute);font-size:15px">例：${k[1]}</div><ol style="margin:8px 0 0;padding-left:1.4em">${k[2].map(x=>`<li>${x}</li>`).join('')}</ol></div>`).join('')}</div>
  <div class="units"><div class="q"><b style="font-size:19px">開頭三招</b><ul style="margin:6px 0 0;padding-left:1.2em">${OPEN.map(x=>`<li><b>${x[0]}</b>：${x[1]}</li>`).join('')}</ul></div><div class="q"><b style="font-size:19px">結尾三招</b><ul style="margin:6px 0 0;padding-left:1.2em">${CLOSE.map(x=>`<li><b>${x[0]}</b>：${x[1]}</li>`).join('')}</ul></div></div>
