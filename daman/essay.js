@@ -25,11 +25,9 @@ const EX=[
 ];
 const FORMAT=['題目寫在第一行，上面空四格。','每一段開頭空兩格。','標點符號自己占一格，不可以寫在一行的第一格；遇到時擠在上一行最後一格旁邊。','引號在直式要寫成「﹁ ﹂」的直式樣子。','字數約 180 字就好，寫太多來不及檢查。','寫完留 3 分鐘：檢查錯字、標點、有沒有分四段。'];
 const TOPICS=[
- ['1/22（五）','我最難忘的一場比賽','寫籃球校隊的一場比賽，重點放在某一個關鍵時刻和你的心情變化。'],
- ['1/29（五）','我的好朋友','用一兩件小事表現他的個性，不要只寫「他很善良」。'],
- ['2/12（五）','一次失敗的經驗','失敗不可怕，重點是第 3 段：你從中學到什麼。'],
- ['2/19（五）','我心目中的英雄','不一定是名人。寫他做過的一件事，和這件事為什麼讓你佩服。'],
- ['2/26（五）','我想改變的一件事','可以是自己的習慣，也可以是身邊的事。寫為什麼想改、打算怎麼做。'],
+ ['2/12（五）','我最難忘的一場比賽','寫籃球校隊的一場比賽，重點放在某一個關鍵時刻和你的心情變化。'],
+ ['2/19（五）','一次失敗的經驗','失敗不可怕，重點是第 3 段：你從中學到什麼。'],
+ ['2/26（五）','我心目中的英雄','不一定是名人。寫他做過的一件事，和這件事為什麼讓你佩服。'],
  ['3/5（五）','我的小天地（限時模擬）','南山示例題原題。照考試計時 25 分鐘，寫完當作考前模擬。']
 ];
 const KINDS=[
@@ -72,7 +70,7 @@ const tick=()=>{if(!TM)return;const sec=Math.max(0,TM.end-Date.now())/1000|0;con
 function view(){
  const m=$('main');document.querySelectorAll('.navb').forEach(b=>b.classList.toggle('on',b.dataset.go==='essay'));
  m.innerHTML=`<section class="wrap"><button class="link" data-go="home">← 回單元列表</button><h1>作文</h1>
- <p class="sub">南山國語卷最後有一篇作文：約 180 字、四段、直式書寫，占 10 分。寒假開始，每週五寫一篇，限時 25 分鐘，寫在直式稿紙上，拍照給媽媽傳給 Claude 評分。</p>
+ <p class="sub">南山國語卷最後有一篇作文：約 180 字、四段、直式書寫，占 10 分。從 2/12 開始，每週五寫一篇，共 4 篇，限時 25 分鐘，寫在直式稿紙上，拍照給媽媽傳給 Claude 評分。</p>
  <h2>怎麼評分</h2><p class="sub">照國中會考作文的四個標準來看。南山沒有公布怎麼分配 10 分，下面是我們練習用的分法。</p>
  <div class="units">${RUBRIC.map((r,i)=>`<div class="q"><b style="font-size:19px">${r.k}　<span style="color:var(--blue)">${r.p} 分</span></b><p style="margin:6px 0 4px"><span style="color:var(--ok);font-weight:700">拿分：</span>${r.good}</p><p style="margin:0"><span style="color:var(--bad);font-weight:700">扣分：</span>${r.bad}</p><div class="ctrl"><button class="btn" data-say="${i}">朗讀</button></div></div>`).join('')}</div>
  <h2>四段怎麼寫：起承轉合</h2><p class="sub">一篇作文分四段，就是「起、承、轉、合」。轉這一段寫得好，文章就不會像流水帳。</p><div class="q">${FOUR.map(f=>`<p style="margin:0 0 10px"><b>${f[0]}</b><br>${f[1]}</p>`).join('')}<div class="ctrl"><button class="btn" id="sayfour">朗讀</button></div></div>
