@@ -170,7 +170,7 @@ function home(){
  <h2>單元</h2><div class="units">${UNITS.map(x=>{const ready=!!CARDS[x.u];if(!ready)return`<div class="ucard off"><div class="un">${x.u}</div><div><b>${x.t}</b><span>等媽媽拍照後開放</span></div></div>`;
   const k=knownCount(x.u),n=CARDS[x.u].length,best=S.best[x.u];const tag=S.passed[x.u]?'<em class="ok">小考 100 分</em>':best!=null?`<em class="warn">小考 ${best} 分，待補考</em>`:'<em>還沒考</em>';
   return`<button class="ucard" data-unit="${x.u}"><div class="un">${x.u}</div><div><b>${x.t}</b><span>${x.sub}</span><div class="bar"><i style="width:${k/n*100}%"></i></div><span>背熟 ${k} / ${n}　${tag}</span></div></button>`}).join('')}</div>
- <p class="note">單元不用照順序，可以先讀別的單元，之後再回來補考。練習和小考裡標【南山題型】的，是照南山盃學藝競賽示例題的考法出的題。這一版的進度存在這台裝置上，換手機或平板不會跟著走；正式網站有登入後就會同步。</p></section>`;
+ <p class="note">單元不用照順序，可以先讀別的單元，之後再回來補考。練習和小考裡標【南山題型】的，是照南山盃學藝競賽示例題的考法出的題。進度會自動存到雲端，換手機或平板登入同一個名字，進度會跟著走。</p></section>`;
 }
 function unit(){const u=V.u;const x=UNITS[u-1];
  main.innerHTML=`<section class="wrap"><button class="link" data-go="home">← 回單元列表</button><h1>第 ${u} 單元　${x.t}</h1>
