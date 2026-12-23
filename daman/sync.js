@@ -43,7 +43,7 @@ async function push(force){
 }
 
 function loadApp(){
- ['u1.js','u2.js','u3.js','app.js','essay.js'].reduce((p,f)=>p.then(()=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=f+'?v=7';s.onload=ok;s.onerror=no;document.body.appendChild(s)})),Promise.resolve())
+ ['u1.js','u2.js','u3.js','app.js','essay.js'].reduce((p,f)=>p.then(()=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=f+'?v=8';s.onload=ok;s.onerror=no;document.body.appendChild(s)})),Promise.resolve())
  .then(()=>{lastSent='';setInterval(push,15000);push();});
 }
 
@@ -75,12 +75,12 @@ async function enter(name,pw,remember){
 }
 
 function showLogin(){
- main.innerHTML=`<section class="wrap" style="max-width:520px"><h1>登入</h1><p class="sub">先選名字，再輸入密碼。登入後，換手機或平板進度也會跟著走。</p>
+ main.innerHTML=`<section class="wrap" style="max-width:520px"><h1>登入</h1><p class="sub">先選名字，再輸入密碼（媽媽直接點名字就好）。登入後，換手機或平板進度也會跟著走。</p>
  <div id="names" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px"></div>
  <input id="pw" type="password" inputmode="numeric" autocomplete="current-password" placeholder="密碼" style="font:inherit;width:100%;min-height:48px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)">
  <label style="display:flex;gap:8px;align-items:center;margin:12px 0;color:var(--mute)"><input type="checkbox" id="rem" checked>這台記住我，下次不用再輸入</label>
  <button class="btn fill wide" id="go" disabled>登入</button><p id="lmsg" class="sub" style="margin-top:10px"></p></section>`;
- let pick=null;const draw=ns=>{$('names').innerHTML=ns.map(n=>`<button class="tab${n===pick?' on':''}" data-n="${esc(n)}">${esc(n)}</button>`).join('');$('names').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{pick=b.dataset.n;draw(ns);$('go').disabled=false;$('pw').focus()})};
+ let pick=null;const draw=ns=>{$('names').innerHTML=ns.map(n=>`<button class="tab${n===pick?' on':''}" data-n="${esc(n)}">${esc(n)}</button>`).join('');$('names').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{pick=b.dataset.n;if(pick==='媽媽'){enter('媽媽','',$('rem').checked);return}draw(ns);$('go').disabled=false;$('pw').focus()})};
  draw(NAMES0);post({action:'dmNames'}).then(r=>{if(r.ok)draw(r.names)}).catch(()=>{});
  const go=()=>{if(pick&&$('pw').value)enter(pick,$('pw').value,$('rem').checked)};
  $('go').onclick=go;$('pw').onkeydown=e=>{if(e.key==='Enter')go()};
@@ -112,5 +112,5 @@ document.addEventListener('click',e=>{
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')push()});
 
 const saved=J(ls.get(LK));
-if(saved&&saved.name&&saved.pw)enter(saved.name,saved.pw,true);else showLogin();
+if(saved&&saved.name&&(saved.pw||saved.name==='媽媽'))enter(saved.name,saved.pw,true);else showLogin();
 }
